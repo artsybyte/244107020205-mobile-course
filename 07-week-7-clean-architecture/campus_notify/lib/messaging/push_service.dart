@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
 import '../routes.dart';
 
 String? pendingDeepLink;
@@ -20,6 +23,12 @@ class PushService {
   final FirebaseMessaging _fcm = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
+
+  // Subscription disimpan agar bisa dibatalkan. Sebelumnya `onTokenRefresh`
+  // dibiarkan hidup dan menumpuk setiap service diinisialisasi ulang.
+  StreamSubscription<String>? _tokenRefreshSubscription;
+  StreamSubscription<RemoteMessage>? _foregroundSubscription;
+  StreamSubscription<RemoteMessage>? _openedSubscription;
 
   Future<bool> requestNotificationPermission() async {
     final settings = await _fcm.requestPermission(
@@ -60,7 +69,8 @@ class PushService {
     final token = await _fcm.getToken();
     if (token != null) await onToken(token);
 
-    _fcm.onTokenRefresh.listen((newToken) {
+    await _tokenRefreshSubscription?.cancel();
+    _tokenRefreshSubscription = _fcm.onTokenRefresh.listen((newToken) {
       onToken(newToken);
     });
 
@@ -68,7 +78,9 @@ class PushService {
   }
 
   void listenForeground(void Function(String route) go) {
-    FirebaseMessaging.onMessage.listen((message) async {
+    _foregroundSubscription = FirebaseMessaging.onMessage.listen((
+      message,
+    ) async {
       final route = routeFromMessage(message.data);
 
       const androidDetails = AndroidNotificationDetails(
@@ -88,7 +100,9 @@ class PushService {
       );
     });
 
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
+    _openedSubscription = FirebaseMessaging.onMessageOpenedApp.listen((
+      message,
+    ) {
       final route = routeFromMessage(message.data);
       go(route);
     });
@@ -112,5 +126,16 @@ class PushService {
 
     listenForeground(onNavigate);
     await handleTerminated(onNavigate);
+  }
+
+  /// Melepas seluruh listener. Tanpa ini, stream Firebase tetap memegang
+  /// callback yang menunjuk `State` halaman dan mencegahnya dibuang.
+  void dispose() {
+    _tokenRefreshSubscription?.cancel();
+    _foregroundSubscription?.cancel();
+    _openedSubscription?.cancel();
+    _tokenRefreshSubscription = null;
+    _foregroundSubscription = null;
+    _openedSubscription = null;
   }
 }
