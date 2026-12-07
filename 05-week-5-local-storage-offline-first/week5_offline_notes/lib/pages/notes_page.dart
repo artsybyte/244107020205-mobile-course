@@ -1,9 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../core/note_search.dart';
 import '../data/local/note.dart';
 import '../data/note_providers.dart';
+import '../data/sync.dart';
+import '../widgets/add_note_dialog.dart';
 import '../widgets/note_tile.dart';
+import '../widgets/notes_search_field.dart';
+
+/// Orkestrasi sync milik lapisan presentasi: memanggil use case data layer
+/// lalu menyegarkan provider. Sebelumnya fungsi ini tinggal di `lib/data`
+/// dan menerima `WidgetRef`, sehingga data layer bergantung pada Flutter.
+Future<int> _syncNotes(WidgetRef ref) async {
+  final synced = await syncNotes(
+    ref.read(noteRepositoryProvider),
+    forceOffline: ref.read(forceOfflineProvider),
+  );
+  ref.invalidate(notesProvider);
+  ref.invalidate(dirtyCountProvider);
+  return synced;
+}
 
 class NotesPage extends ConsumerWidget {
   const NotesPage({super.key});
@@ -13,11 +31,22 @@ class NotesPage extends ConsumerWidget {
     final notes = ref.watch(notesProvider);
     final dirtyCount = ref.watch(dirtyCountProvider);
     final forceOffline = ref.watch(forceOfflineProvider);
+    final query = ref.watch(noteSearchQueryProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Offline Notes'),
         actions: [
+          IconButton(
+            onPressed: () => context.push('/ai'),
+            icon: const Icon(Icons.auto_awesome),
+            tooltip: 'Tanya catatan (AI)',
+          ),
+          IconButton(
+            onPressed: () => context.push('/settings'),
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: 'Pengaturan',
+          ),
           IconButton(
             onPressed: () => _addNote(context, ref),
             icon: const Icon(Icons.add),
@@ -48,9 +77,18 @@ class NotesPage extends ConsumerWidget {
             error: (_, _) => const SizedBox.shrink(),
             loading: () => const LinearProgressIndicator(),
           ),
+          NotesSearchField(
+            value: query,
+            onChanged: (value) =>
+                ref.read(noteSearchQueryProvider.notifier).set(value),
+          ),
           Expanded(
             child: notes.when(
-              data: (items) => _NotesList(items: items),
+              data: (items) => _NotesList(
+                items: searchNotes(items, query),
+                totalCount: items.length,
+                query: query,
+              ),
               error: (error, _) => Center(child: Text('Error: $error')),
               loading: () => const Center(child: CircularProgressIndicator()),
             ),
@@ -59,7 +97,7 @@ class NotesPage extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final count = await syncNotesFromProvider(ref);
+          final count = await _syncNotes(ref);
           if (!context.mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -78,44 +116,22 @@ class NotesPage extends ConsumerWidget {
   }
 
   Future<void> _addNote(BuildContext context, WidgetRef ref) async {
-    final titleController = TextEditingController();
-    final bodyController = TextEditingController();
-    final shouldSave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('New note'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleController,
-              decoration: const InputDecoration(labelText: 'Title'),
-            ),
-            TextField(
-              controller: bodyController,
-              decoration: const InputDecoration(labelText: 'Body'),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-    if (shouldSave != true || titleController.text.trim().isEmpty) return;
-    await ref
-        .read(noteRepositoryProvider)
-        .addNote(
-          title: titleController.text.trim(),
-          body: bodyController.text.trim(),
-        );
+    final draft = await AddNoteDialog.show(context);
+    if (draft == null || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(noteRepositoryProvider)
+          .addNote(title: draft.title, body: draft.body);
+    } catch (error) {
+      // Sebelumnya exception SQLite naik tanpa jejak di UI, sehingga pengguna
+      // mengira catatan tersimpan padahal gagal.
+      messenger.showSnackBar(
+        SnackBar(content: Text('Gagal menyimpan catatan: $error')),
+      );
+      return;
+    }
     ref.invalidate(notesProvider);
     ref.invalidate(dirtyCountProvider);
   }
@@ -168,14 +184,51 @@ class _SyncStatus extends StatelessWidget {
 }
 
 class _NotesList extends ConsumerWidget {
-  const _NotesList({required this.items});
+  const _NotesList({
+    required this.items,
+    required this.totalCount,
+    required this.query,
+  });
 
   final List<Note> items;
+  final int totalCount;
+  final String query;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (items.isEmpty) {
-      return const Center(child: Text('No cached notes'));
+      // Dua keadaan kosong yang berbeda penyebab dan berbeda tindakan:
+      // belum punya catatan sama sekali, versus filter tidak menemukan apa pun.
+      if (totalCount == 0) {
+        return const Center(child: Text('Belum ada catatan'));
+      }
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.search_off,
+                size: 48,
+                color: Theme.of(context).colorScheme.outline,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Tidak ada catatan yang cocok dengan "${query.trim()}"',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: () =>
+                    ref.read(noteSearchQueryProvider.notifier).clear(),
+                icon: const Icon(Icons.clear),
+                label: const Text('Hapus filter'),
+              ),
+            ],
+          ),
+        ),
+      );
     }
     return ListView.builder(
       itemCount: items.length,

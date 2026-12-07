@@ -11,14 +11,18 @@ class FakeNoteRepository implements NoteRepository {
   final bool fail;
 
   @override
-  Future<({List<Note> notes, Failure? failure})> fetchNotes() async {
+  Future<({List<Note> notes, Failure? failure})> fetchNotes({
+    int limit = 50,
+    int offset = 0,
+  }) async {
     if (fail) {
       return (
         notes: const <Note>[],
         failure: const LocalFailure('db locked (simulasi)'),
       );
     }
-    return (notes: items, failure: null);
+    final page = items.skip(offset).take(limit).toList(growable: false);
+    return (notes: page, failure: null);
   }
 
   @override

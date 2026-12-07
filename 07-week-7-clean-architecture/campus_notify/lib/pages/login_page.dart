@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../data/api_errors.dart';
 import '../providers/auth_provider.dart';
 
@@ -25,10 +26,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
 
-    await ref.read(authStateProvider.notifier).login(
-          _emailController.text.trim(),
-          _passwordController.text.trim(),
-        );
+    await ref
+        .read(authStateProvider.notifier)
+        .login(_emailController.text.trim(), _passwordController.text.trim());
 
     final state = ref.read(authStateProvider);
     if (state.hasError && mounted) {
@@ -43,13 +43,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authStateProvider);
-    final isLoading = authState.isLoading;
+    final isLoading = ref.watch(
+      authStateProvider.select((state) => state.isLoading),
+    );
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login - Campus Notify'),
-      ),
+      appBar: AppBar(title: const Text('Login - Campus Notify')),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -68,10 +67,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 const Text(
                   'Campus Notify',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 32),
                 TextFormField(

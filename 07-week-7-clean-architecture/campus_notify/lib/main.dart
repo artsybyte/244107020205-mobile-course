@@ -1,51 +1,17 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:firebase_core/firebase_core.dart';
 
 import 'messaging/push_service.dart';
-import 'pages/announcement_page.dart';
-import 'pages/home_page.dart';
-import 'pages/login_page.dart';
-import 'providers/auth_provider.dart';
 import 'providers/fcm_provider.dart';
-import 'routes.dart';
+import 'router.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-
-  registerBackgroundHandler();
-
+  // Frame pertama tidak lagi menunggu Firebase: inisialisasi native berjalan
+  // setelah UI tampil, sehingga waktu startup tidak bertambah oleh plugin.
   runApp(const ProviderScope(child: MyApp()));
 }
-
-final routerProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authStateProvider);
-
-  return GoRouter(
-    initialLocation: AppRoutes.home,
-    redirect: (context, state) {
-      if (authState.isLoading) return null;
-
-      final loggedIn = authState.value ?? false;
-      final goingToLogin = state.matchedLocation == AppRoutes.login;
-
-      if (!loggedIn && !goingToLogin) return AppRoutes.login;
-      if (loggedIn && goingToLogin) return AppRoutes.home;
-      return null;
-    },
-    routes: [
-      GoRoute(path: AppRoutes.login, builder: (context, state) => const LoginPage()),
-      GoRoute(path: AppRoutes.home, builder: (context, state) => const HomePage()),
-      GoRoute(
-        path: AppRoutes.announcement,
-        builder: (context, state) =>
-            AnnouncementPage(id: state.pathParameters['id'] ?? ''),
-      ),
-    ],
-  );
-});
 
 class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
@@ -55,36 +21,56 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> {
+  PushService? _pushService;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _initPushNotifications();
+      _bootstrap();
     });
   }
 
-  Future<void> _initPushNotifications() async {
-    final pushService = PushService();
-    final dio = ref.read(apiClientProvider);
+  Future<void> _bootstrap() async {
+    try {
+      await Firebase.initializeApp();
+      registerBackgroundHandler();
+      final pushService = PushService();
+      _pushService = pushService;
 
-    await pushService.initialize(
-      onToken: (token) async {
-        debugPrint('FCM Token: $token');
-        ref.read(fcmTokenProvider.notifier).setToken(token);
+      await pushService.initialize(
+        onToken: (token) async {
+          debugPrint('FCM Token: $token');
+          if (!mounted) return;
+          ref.read(fcmTokenProvider.notifier).setToken(token);
 
-        try {
-          await dio.post(
-            '/devices',
-            data: {'fcm_token': token, 'platform': 'android'},
-          );
-        } catch (e) {
-          debugPrint('Gagal mengirim token ke backend: $e');
-        }
-      },
-      onNavigate: (route) {
-        ref.read(routerProvider).go(route);
-      },
-    );
+          try {
+            await ref
+                .read(apiClientProvider)
+                .post(
+                  '/devices',
+                  data: {'fcm_token': token, 'platform': 'android'},
+                );
+          } catch (e) {
+            debugPrint('Gagal mengirim token ke backend: $e');
+          }
+        },
+        onNavigate: (route) {
+          if (!mounted) return;
+          ref.read(routerProvider).go(route);
+        },
+      );
+    } catch (error) {
+      // Firebase opsional untuk demo: kegagalan inisialisasi tidak boleh
+      // menjatuhkan aplikasi, cukup dicatat.
+      debugPrint('Push notification tidak aktif: $error');
+    }
+  }
+
+  @override
+  void dispose() {
+    _pushService?.dispose();
+    super.dispose();
   }
 
   @override

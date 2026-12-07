@@ -6,13 +6,16 @@ import '../../domain/entities/note.dart';
 import '../../domain/repositories/note_repository.dart';
 import '../models/note_model.dart';
 
+const _databaseName = 'notes.db';
+const _databaseVersion = 2;
+
 Future<Database> openNotesDb() async {
   final dbPath = await getDatabasesPath();
-  final path = join(dbPath, 'notes.db');
+  final path = join(dbPath, _databaseName);
 
   return openDatabase(
     path,
-    version: 1,
+    version: _databaseVersion,
     onCreate: (db, version) async {
       await db.execute('''
         CREATE TABLE notes (
@@ -23,20 +26,48 @@ Future<Database> openNotesDb() async {
           dirty INTEGER NOT NULL DEFAULT 0
         )
       ''');
+      await _createIndexes(db);
+    },
+    onUpgrade: (db, oldVersion, newVersion) async {
+      if (oldVersion < 2) {
+        await _createIndexes(db);
+      }
     },
   );
 }
 
-class NoteRepositoryImpl implements NoteRepository {
-  final Future<Database> Function() openDb;
+/// Index untuk urutan daftar. Tanpa index, `ORDER BY updatedAt DESC` membaca
+/// dan mengurutkan seluruh tabel setiap halaman dimuat.
+Future<void> _createIndexes(Database db) async {
+  await db.execute(
+    'CREATE INDEX IF NOT EXISTS notes_updated_at_idx '
+    'ON notes(updatedAt DESC)',
+  );
+}
 
+class NoteRepositoryImpl implements NoteRepository {
   NoteRepositoryImpl({required this.openDb});
 
+  final Future<Database> Function() openDb;
+
+  // Koneksi dibuka sekali lalu dipakai ulang. Sebelumnya setiap operasi
+  // memanggil `openDb()` dan membuka koneksi baru.
+  Future<Database>? _database;
+  Future<Database> get _db => _database ??= openDb();
+
   @override
-  Future<({Failure? failure, List<Note> notes})> fetchNotes() async {
+  Future<({Failure? failure, List<Note> notes})> fetchNotes({
+    int limit = 50,
+    int offset = 0,
+  }) async {
     try {
-      final db = await openDb();
-      final maps = await db.query('notes', orderBy: 'updatedAt DESC');
+      final db = await _db;
+      final maps = await db.query(
+        'notes',
+        orderBy: 'updatedAt DESC',
+        limit: limit,
+        offset: offset,
+      );
       final notes = maps.map((map) => NoteModel.fromMap(map)).toList();
       return (failure: null, notes: notes);
     } catch (error) {
@@ -50,7 +81,7 @@ class NoteRepositoryImpl implements NoteRepository {
     String body = '',
   }) async {
     try {
-      final db = await openDb();
+      final db = await _db;
       final now = DateTime.now();
       final id = await db.insert('notes', {
         'title': title,
