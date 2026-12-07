@@ -3,7 +3,8 @@
 Codelab: <https://jti-polinema.github.io/flutter-codelab/12-minggu-12-testing-quality-assurance/>
 
 Project yang diuji: `07-week-7-clean-architecture/campus_notify`
-(branch `test/week12-testing-quality`, diturunkan dari `perf/week11-optimasi-performa`).
+(branch `test/week12-testing-quality`, diturunkan dari `perf/week11-optimasi-performa`,
+di-merge lewat PR [#24](https://github.com/artsybyte/244107020205-mobile-course/pull/24)).
 
 Sebelum minggu ini, `campus_notify` punya 14 test yang semuanya unit test
 "permukaan" — tidak ada satu pun yang merender widget atau memeriksa alur.
@@ -22,6 +23,8 @@ untuk memisahkan akses data, serta satu integration test untuk alur utama.
 | Analisis statis | `flutter analyze` | `No issues found!` |
 | Format | `dart format` (berkas yang diubah) | `Formatted 15 files (9 changed)` → sudah diformat |
 | Integration test | `flutter test integration_test/app_test.dart -d windows` | **gagal build** (kendala lingkungan, lihat §6) |
+| PR | [#24](https://github.com/artsybyte/244107020205-mobile-course/pull/24) | **merged** ke `main` (`800c52d`) |
+| CI | [run `ci` #32](https://github.com/artsybyte/244107020205-mobile-course/pull/24/checks) | **lulus**, 1m 30s — `week5_offline_notes` & `week7_campus_notify` hijau |
 
 ---
 

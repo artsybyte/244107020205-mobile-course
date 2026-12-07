@@ -192,3 +192,25 @@ Expected: exactly one matching candidate
 Penyebabnya: `NotesPage` menulis `message: '$error'` dan `Failure` tidak punya
 `toString()` ramah, sehingga layar menampilkan `Instance of 'LocalFailure'`.
 Setelah `message` memakai `Failure.message`, test tersebut lulus.
+
+---
+
+## 8. CI
+
+PR [#24](https://github.com/artsybyte/244107020205-mobile-course/pull/24)
+di-merge ke `main` sebagai `800c52d` (7 Des 2026). Workflow `ci` pada PR
+tersebut:
+
+```
+ci #32 · pull_request #24 · test/week12-testing-quality
+completed successfully · 1m 30s
+```
+
+Kedua job hijau: `week5_offline_notes` dan `week7_campus_notify`
+(`flutter pub get --enforce-lockfile`, `flutter analyze`, `flutter test`).
+
+> Catatan: workflow hanya terpicu oleh `pull_request` ke `develop`/`main` dan
+> `push` ke `develop`, sehingga merge ke `main` **tidak** memicu run baru.
+> `develop` kemudian di-fast-forward ke `main` dan push tersebut memicu run
+> pada branch `develop`.
+
