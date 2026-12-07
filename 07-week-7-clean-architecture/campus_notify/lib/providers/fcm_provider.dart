@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
+
 import '../data/api_client.dart';
 import 'auth_provider.dart';
 
@@ -9,8 +10,9 @@ final apiClientProvider = Provider<Dio>((ref) {
   return buildApiClient(store, auth);
 });
 
-final fcmTokenProvider =
-    NotifierProvider<FcmTokenNotifier, String?>(FcmTokenNotifier.new);
+final fcmTokenProvider = NotifierProvider<FcmTokenNotifier, String?>(
+  FcmTokenNotifier.new,
+);
 
 class FcmTokenNotifier extends Notifier<String?> {
   @override
