@@ -1,54 +1,59 @@
 import 'package:campus_notify/core/failure.dart';
-import 'package:campus_notify/features/notes/domain/entities/note.dart';
-import 'package:campus_notify/features/notes/domain/repositories/note_repository.dart';
 import 'package:campus_notify/features/notes/domain/usecases/get_notes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class FakeNoteRepository implements NoteRepository {
-  FakeNoteRepository({this.items = const [], this.fail = false});
-
-  final List<Note> items;
-  final bool fail;
-
-  @override
-  Future<({List<Note> notes, Failure? failure})> fetchNotes({
-    int limit = 50,
-    int offset = 0,
-  }) async {
-    if (fail) {
-      return (
-        notes: const <Note>[],
-        failure: const LocalFailure('db locked (simulasi)'),
-      );
-    }
-    final page = items.skip(offset).take(limit).toList(growable: false);
-    return (notes: page, failure: null);
-  }
-
-  @override
-  Future<({Note? note, Failure? failure})> addNote({
-    required String title,
-    String body = '',
-  }) {
-    throw UnimplementedError();
-  }
-}
+import 'support/fakes.dart';
 
 void main() {
-  test('GetNotes meneruskan daftar dari repository', () async {
-    final repo = FakeNoteRepository(
-      items: [Note(title: 'A', updatedAt: DateTime(2026, 9, 27))],
-    );
-    final result = await GetNotes(repo).call();
-    expect(result.failure, isNull);
-    expect(result.notes.length, 1);
-    expect(result.notes.first.title, 'A');
-  });
+  group('GetNotes', () {
+    test('meneruskan daftar catatan dari repository', () async {
+      // Arrange
+      final repository = FakeNoteRepository(
+        items: buildNotes(3, prefix: 'Tugas'),
+      );
+      final useCase = GetNotes(repository);
 
-  test('GetNotes meneruskan failure tanpa melempar', () async {
-    final repo = FakeNoteRepository(fail: true);
-    final result = await GetNotes(repo).call();
-    expect(result.failure, isA<LocalFailure>());
-    expect(result.notes, isEmpty);
+      // Act
+      final result = await useCase.call();
+
+      // Assert
+      expect(result.failure, isNull);
+      expect(result.notes, hasLength(3));
+      expect(result.notes.first.title, 'Tugas 1');
+    });
+
+    test('meneruskan limit dan offset ke repository', () async {
+      final repository = FakeNoteRepository(items: buildNotes(120));
+      final useCase = GetNotes(repository);
+
+      final result = await useCase.call(limit: 50, offset: 100);
+
+      expect(repository.lastCall, (limit: 50, offset: 100));
+      expect(result.notes, hasLength(20));
+      expect(result.notes.first.title, 'Catatan 101');
+    });
+
+    test(
+      'offset melewati jumlah data menghasilkan daftar kosong (kasus tepi)',
+      () async {
+        final repository = FakeNoteRepository(items: buildNotes(5));
+        final useCase = GetNotes(repository);
+
+        final result = await useCase.call(limit: 50, offset: 5);
+
+        expect(result.failure, isNull);
+        expect(result.notes, isEmpty);
+      },
+    );
+
+    test('meneruskan kegagalan tanpa melempar exception', () async {
+      const failure = LocalFailure('Data lokal tidak bisa dibuka.');
+      final useCase = GetNotes(FakeNoteRepository(failure: failure));
+
+      final result = await useCase.call();
+
+      expect(result.notes, isEmpty);
+      expect(result.failure, same(failure));
+    });
   });
 }
