@@ -3,7 +3,7 @@
 Codelab: <https://jti-polinema.github.io/flutter-codelab/13-minggu-13-ci-cd-automation/>
 
 Project yang dipipelinekan: `07-week-7-clean-architecture/campus_notify`
-Workflow: [`.github/workflows/flutter-ci.yml`](../../.github/workflows/flutter-ci.yml)
+Workflow: [`.github/workflows/flutter-ci.yml`](../.github/workflows/flutter-ci.yml)
 Versi rilis: **`1.0.1+2`**, tag **`v1.0.1`**
 
 Minggu ini menambahkan satu pipeline GitHub Actions yang menjalankan format,
