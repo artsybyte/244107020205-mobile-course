@@ -187,7 +187,9 @@ langkah login dilewati dan pengujian langsung memeriksa Beranda → Catatan.
 
 ## 8. Cakupan kode
 
-`flutter test --coverage` → `coverage/lcov.info`:
+`flutter test --coverage` → `coverage/lcov.info`. Snapshot keluarannya disalin
+ke [`coverage/lcov.info`](./coverage/lcov.info) (lihat
+[`coverage/README.md`](./coverage/README.md)):
 
 | Berkas | Baris tertutup | % |
 |:-------|:--------------:|--:|
@@ -253,9 +255,16 @@ Keluaran lengkap (termasuk kegagalan integration test) ada di
 ├── test/                     # salinan test (10 berkas + support/fakes.dart)
 │   ├── README.md             # pemetaan & rincian tiap berkas
 │   └── ...
-└── integration_test/
-    └── app_test.dart         # alur utama (belum bisa dijalankan, §6)
+├── coverage/
+│   ├── lcov.info             # snapshot hasil flutter test --coverage
+│   └── README.md             # cara membuat ulang + isi snapshot
+├── integration_test/
+│   └── app_test.dart         # alur utama (belum bisa dijalankan, §6)
+└── screenshots/              # menyusul
 ```
+
+`screenshots/` belum diisi; yang direncanakan: keluaran `flutter test` hijau dan
+tangkapan `lcov`/ringkasan cakupan.
 
 ---
 
