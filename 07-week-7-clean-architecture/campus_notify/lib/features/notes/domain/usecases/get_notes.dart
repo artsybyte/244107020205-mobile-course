@@ -6,7 +6,10 @@ class GetNotes {
   const GetNotes(this._repository);
   final NoteRepository _repository;
 
-  Future<({List<Note> notes, Failure? failure})> call() {
-    return _repository.fetchNotes();
+  Future<({List<Note> notes, Failure? failure})> call({
+    int limit = 50,
+    int offset = 0,
+  }) {
+    return _repository.fetchNotes(limit: limit, offset: offset);
   }
 }
