@@ -1,0 +1,24 @@
+{
+    "run_number":  3,
+    "id":  47751772387,
+    "event":  "push",
+    "branch":  "ci/week13-red-demo",
+    "sha":  "1b3a52a",
+    "status":  "completed",
+    "conclusion":  "success",
+    "started":  "2026-12-07T04:47:58Z",
+    "finished":  "2026-12-07T04:53:36Z",
+    "html_url":  "https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47751772387",
+    "steps":  [
+        { "number": 4, "name": "flutter pub get", "conclusion": "success", "started": "2026-12-07T04:48:33Z", "completed": "2026-12-07T04:48:34Z" },
+        { "number": 5, "name": "dart format", "conclusion": "success", "started": "2026-12-07T04:48:34Z", "completed": "2026-12-07T04:48:34Z" },
+        { "number": 6, "name": "flutter analyze", "conclusion": "success", "started": "2026-12-07T04:48:34Z", "completed": "2026-12-07T04:48:48Z" },
+        { "number": 7, "name": "flutter test (dengan cakupan)", "conclusion": "success", "started": "2026-12-07T04:48:48Z", "completed": "2026-12-07T04:49:06Z" },
+        { "number": 8, "name": "flutter build apk", "conclusion": "success", "started": "2026-12-07T04:49:06Z", "completed": "2026-12-07T04:53:13Z" },
+        { "number": 9, "name": "flutter build appbundle", "conclusion": "success", "started": "2026-12-07T04:53:13Z", "completed": "2026-12-07T04:53:28Z" },
+        { "number": 10, "name": "upload artefak Android", "conclusion": "success", "started": "2026-12-07T04:53:28Z", "completed": "2026-12-07T04:53:32Z" }
+    ],
+    "artifacts":  [
+        { "name": "android-builds", "size_bytes": 76981620, "expired": false }
+    ]
+}

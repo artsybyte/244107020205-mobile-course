@@ -1,0 +1,27 @@
+﻿{
+    "run_number":  1,
+    "id":  47750458894,
+    "event":  "push",
+    "branch":  "main",
+    "sha":  "1502e8e",
+    "status":  "completed",
+    "conclusion":  "success",
+    "started":  "2026-12-07T04:36:24Z",
+    "finished":  "2026-12-07T04:43:55Z",
+    "html_url":  "https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47750458894",
+    "steps":  [
+        { "number": 1, "name": "Set up job", "conclusion": "success", "started": "2026-12-07T04:36:28Z", "completed": "2026-12-07T04:36:29Z" },
+        { "number": 2, "name": "Run actions/checkout@v4", "conclusion": "success", "started": "2026-12-07T04:36:29Z", "completed": "2026-12-07T04:36:31Z" },
+        { "number": 3, "name": "Run subosito/flutter-action@v2", "conclusion": "success", "started": "2026-12-07T04:36:31Z", "completed": "2026-12-07T04:37:11Z" },
+        { "number": 4, "name": "flutter pub get", "conclusion": "success", "started": "2026-12-07T04:37:11Z", "completed": "2026-12-07T04:37:20Z" },
+        { "number": 5, "name": "dart format", "conclusion": "success", "started": "2026-12-07T04:37:20Z", "completed": "2026-12-07T04:37:20Z" },
+        { "number": 6, "name": "flutter analyze", "conclusion": "success", "started": "2026-12-07T04:37:20Z", "completed": "2026-12-07T04:37:35Z" },
+        { "number": 7, "name": "flutter test (dengan cakupan)", "conclusion": "success", "started": "2026-12-07T04:37:35Z", "completed": "2026-12-07T04:37:54Z" },
+        { "number": 8, "name": "flutter build apk", "conclusion": "success", "started": "2026-12-07T04:37:54Z", "completed": "2026-12-07T04:43:10Z" },
+        { "number": 9, "name": "flutter build appbundle", "conclusion": "success", "started": "2026-12-07T04:43:10Z", "completed": "2026-12-07T04:43:24Z" },
+        { "number": 10, "name": "upload artefak Android", "conclusion": "success", "started": "2026-12-07T04:43:24Z", "completed": "2026-12-07T04:43:29Z" }
+    ],
+    "artifacts":  [
+        { "name": "android-builds", "size_bytes": 76981622, "expired": false }
+    ]
+}

@@ -1,0 +1,67 @@
+name: Flutter CI
+
+# Pipeline Minggu 13: format -> analyze -> test -> build Android -> artefak.
+# Repo ini monorepo, jadi semua step berjalan di dalam project campus_notify.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: test-and-build (campus_notify)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 07-week-7-clean-architecture/campus_notify
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Dipin, bukan `channel: stable`. Flutter 3.50.0 men-deprecate
+          # package:flutter/material.dart sehingga `flutter analyze
+          # --fatal-infos` gagal karena puluhan info deprecated_member_use,
+          # bukan karena kode project ini.
+          flutter-version: 3.47.2
+          channel: stable
+          cache: true
+
+      - name: flutter pub get
+        run: flutter pub get --enforce-lockfile
+
+      - name: dart format
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: flutter analyze
+        run: flutter analyze --fatal-infos
+
+      - name: flutter test (dengan cakupan)
+        run: flutter test --coverage
+
+      - name: flutter build apk
+        run: flutter build apk --release
+
+      - name: flutter build appbundle
+        run: flutter build appbundle --release
+
+      - name: upload artefak Android
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          # Path relatif terhadap root repository, bukan `working-directory`.
+          path: |
+            07-week-7-clean-architecture/campus_notify/build/app/outputs/flutter-apk/app-release.apk
+            07-week-7-clean-architecture/campus_notify/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
