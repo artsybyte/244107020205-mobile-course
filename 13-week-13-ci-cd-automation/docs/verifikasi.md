@@ -186,21 +186,39 @@ kemudian dihapus (remote dan lokal) setelah bukti diambil.
 
 ---
 
-## 6. Ringkasan tiga run
+## 6. Run #4 — hijau di `main`, ditandai `v1.0.1` (commit `8ea2a89`)
+
+<https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47752887219>
+
+```
+Flutter CI #4 · push · main · 8ea2a89
+status: completed   conclusion: success
+mulai 04:58:05Z     selesai 05:04:30Z     (6 m 25 s)
+```
+
+Run ini berjalan pada commit yang kemudian ditandai `v1.0.1`: `8ea2a89`
+berisi workflow, versi `1.0.1+2`, dan laporan minggu ini. Semua step success
+dan artefak `android-builds` (73,4 MB) tersedia. Tag `v1.0.1` dibuat
+**setelah** run ini hijau.
+
+---
+
+## 7. Ringkasan empat run
 
 | Run | Commit | Branch | Hasil | Durasi | Artefak |
 |----:|:-------|:-------|:------|-------:|:--------|
 | [#1](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47750458894) | `1502e8e` | `main` | success | 7 m 31 s | 76.981.622 B |
 | [#2](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47751567195) | `a2c24b2` | `ci/week13-red-demo` | failure | 1 m 0 s | — |
 | [#3](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47751772387) | `1b3a52a` | `ci/week13-red-demo` | success | 5 m 38 s | 76.981.620 B |
+| [#4](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47752887219) | `8ea2a89` | `main` | success | 6 m 25 s | 73,4 MB |
 
 Data mentah per run (JSON hasil GitHub REST API) ada di
 [`data/run-1.json`](./data/run-1.json), [`data/run-2.json`](./data/run-2.json),
-[`data/run-3.json`](./data/run-3.json).
+[`data/run-3.json`](./data/run-3.json), [`data/run-4.json`](./data/run-4.json).
 
 ---
 
-## 7. Catatan lingkungan
+## 8. Catatan lingkungan
 
 | Hal | Kondisi | Dampak |
 |:----|:--------|:-------|

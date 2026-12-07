@@ -92,6 +92,11 @@ menjalankan dua build Android sekaligus untuk ref yang sama.
 | [#1](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47750458894) | `1502e8e` | `main` | ✅ success | 7 m 31 s | 76.981.622 B |
 | [#2](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47751567195) | `a2c24b2` | `ci/week13-red-demo` | ❌ failure | 1 m 0 s | — |
 | [#3](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47751772387) | `1b3a52a` | `ci/week13-red-demo` | ✅ success | 5 m 38 s | 76.981.620 B |
+| [#4](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47752887219) | `8ea2a89` | `main` | ✅ success | 6 m 25 s | 73,4 MB |
+
+Run #4 adalah run pada commit yang **ditandai `v1.0.1`**: `8ea2a89` berisi
+workflow, versi `1.0.1+2`, dan laporan ini. Perbaikan dokumentasi setelah tag
+tidak mengubah kode maupun artefak.
 
 Run #1, step demi step:
 
@@ -133,7 +138,7 @@ hijau. Branch demo lalu dihapus; `main` tidak pernah menerima commit rusak.
 |:-----|:------|:-------|
 | Sebelum | `1.0.0+1` | sejak Minggu 6 |
 | Sesudah | `1.0.1+2` | patch: perbaikan pesan error NotesPage (Minggu 12) + optimasi performa (Minggu 11), tanpa fitur/API baru |
-| Tag | `v1.0.1` | menunjuk commit yang sudah lolos run hijau |
+| Tag | `v1.0.1` | menunjuk `8ea2a89`, commit yang lolos run #4 |
 
 Semantic versioning dipakai apa adanya: `1.0.1` menandakan hanya perbaikan,
 `+2` adalah build number yang **wajib** naik setiap artefak baru diunggah
@@ -217,7 +222,8 @@ ditambahkan sekarang — tetap dicatat karena relevan dengan pipeline.
     └── data/
         ├── run-1.json         # run hijau di main
         ├── run-2.json         # run merah (test sengaja dirusak)
-        └── run-3.json         # run hijau setelah dikembalikan
+        ├── run-3.json         # run hijau setelah dikembalikan
+        └── run-4.json         # run hijau penutup di main (tag v1.0.1)
 ```
 
 ---

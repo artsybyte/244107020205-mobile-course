@@ -1,0 +1,24 @@
+{
+    "run_number":  4,
+    "id":  47752887219,
+    "event":  "push",
+    "branch":  "main",
+    "sha":  "8ea2a89",
+    "status":  "completed",
+    "conclusion":  "success",
+    "started":  "2026-12-07T04:58:05Z",
+    "finished":  "2026-12-07T05:04:30Z",
+    "duration_text":  "6m 25s",
+    "html_url":  "https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47752887219",
+    "tag":  "v1.0.1",
+    "note":  "Data per step tidak tersedia karena GitHub REST API sedang kena rate limit; nilai di atas diambil dari halaman run HTML. Artefak dilaporkan halaman sebagai 73.4 MB.",
+    "artifacts":  [
+        {
+            "name":  "android-builds",
+            "size_display":  "73.4 MB",
+            "id":  16030264163,
+            "digest":  "sha256:2369ad6dabbb4361e63204a886f32645500624172c0007e26f3d50edeecd64ea",
+            "expired":  false
+        }
+    ]
+}
