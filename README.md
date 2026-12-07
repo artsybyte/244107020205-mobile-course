@@ -24,3 +24,4 @@ Repository untuk praktikum mata kuliah Pemrograman Mobile.
 - [Laporan Minggu-09](./09-week-9-ai-assisted-development/README.md)
 - [Laporan Minggu-10](./10-week-10-ai-feature-integration/README.md)
 - [Laporan Minggu-11](./11-week-11-performance-optimization/README.md)
+- [Laporan Minggu-12](./12-week-12-testing-quality-assurance/README.md)
