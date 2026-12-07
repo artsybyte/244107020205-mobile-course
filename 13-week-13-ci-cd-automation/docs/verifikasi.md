@@ -201,6 +201,20 @@ berisi workflow, versi `1.0.1+2`, dan laporan minggu ini. Semua step success
 dan artefak `android-builds` (73,4 MB) tersedia. Tag `v1.0.1` dibuat
 **setelah** run ini hijau.
 
+### Run lanjutan setelah rilis (hanya dokumentasi)
+
+Dua push berikutnya tidak mengubah kode aplikasi, tetapi tetap menjalankan
+pipeline penuh karena `main` dipakai sebagai pemicu:
+
+| Run | Commit | Isi commit | Hasil | Durasi |
+|----:|:-------|:-----------|:------|-------:|
+| [#5](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47754078536) | `5382474` | koreksi tautan run #4 + `docs/data/run-4.json` | success | 5 m 36 s |
+| [#6](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47759567552) | `5c38d30` | struktur folder `.github/` + `workflows/`, snapshot `coverage` minggu 12, perbaikan satu tautan | success | 4 m 45 s |
+
+Keduanya membuktikan pipeline tetap hijau setelah reorganisasi dokumentasi,
+sekaligus menunjukkan biaya nyata menjadikan `push` ke `main` sebagai pemicu:
+setiap commit dokumentasi memakai ~5 menit runner.
+
 ---
 
 ## 7. Ringkasan empat run

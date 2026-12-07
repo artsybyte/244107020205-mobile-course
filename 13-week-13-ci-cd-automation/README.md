@@ -98,6 +98,10 @@ Run #4 adalah run pada commit yang **ditandai `v1.0.1`**: `8ea2a89` berisi
 workflow, versi `1.0.1+2`, dan laporan ini. Perbaikan dokumentasi setelah tag
 tidak mengubah kode maupun artefak.
 
+Dua push dokumentasi berikutnya juga hijau: [#5](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47754078536)
+(`5382474`, 5 m 36 s) dan [#6](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/47759567552)
+(`5c38d30`, 4 m 45 s, commit yang merapikan struktur folder laporan).
+
 Run #1, step demi step:
 
 | Step | Hasil | Durasi |
