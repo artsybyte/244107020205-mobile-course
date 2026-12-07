@@ -25,6 +25,7 @@ class HomePage extends ConsumerWidget {
         title: const Text('Beranda Kampus'),
         actions: [
           IconButton(
+            key: const Key('home-notes-button'),
             icon: const Icon(Icons.sticky_note_2_outlined),
             tooltip: 'Catatan',
             onPressed: () => context.go(AppRoutes.notes),

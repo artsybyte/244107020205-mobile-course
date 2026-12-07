@@ -1,3 +1,4 @@
+import 'package:campus_notify/core/failure.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,21 +55,34 @@ class _NotesPageState extends ConsumerState<NotesPage> {
         ],
       ),
       body: state.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(
+          key: Key('notes-loading'),
+          child: CircularProgressIndicator(),
+        ),
         error: (error, _) => ListView(
+          key: const Key('notes-error'),
           children: [
             SizedBox(
               height: MediaQuery.sizeOf(context).height * 0.6,
               child: ErrorView(
-                message: '$error',
+                // `Failure` tidak punya `toString()` yang ramah, jadi tampilkan
+                // `message`-nya langsung. Sebelumnya layar menampilkan
+                // "Instance of 'LocalFailure'".
+                message: error is Failure
+                    ? error.message
+                    : Failure.fromObject(error).message,
                 onRetry: ref.read(notesProvider.notifier).refresh,
               ),
             ),
           ],
         ),
         data: (page) => page.items.isEmpty
-            ? const Center(child: Text('Belum ada catatan.'))
+            ? const Center(
+                key: Key('notes-empty'),
+                child: Text('Belum ada catatan.'),
+              )
             : NotesList(
+                key: const Key('notes-list'),
                 controller: _scroll,
                 items: page.items,
                 isLoadingMore: page.isLoadingMore,
@@ -106,6 +120,7 @@ class NotesList extends StatelessWidget {
       itemBuilder: (context, index) {
         if (index >= items.length) {
           return const Padding(
+            key: Key('notes-more-indicator'),
             padding: EdgeInsets.all(16),
             child: Center(child: CircularProgressIndicator()),
           );
@@ -143,7 +158,11 @@ class ErrorView extends StatelessWidget {
         children: [
           Text(message, textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          ElevatedButton(onPressed: onRetry, child: const Text('Coba Lagi')),
+          ElevatedButton(
+            key: const Key('notes-retry'),
+            onPressed: onRetry,
+            child: const Text('Coba Lagi'),
+          ),
         ],
       ),
     );
