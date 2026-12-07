@@ -214,17 +214,24 @@ ditambahkan sekarang — tetap dicatat karena relevan dengan pipeline.
 ```text
 13-week-13-ci-cd-automation/
 ├── README.md                  # laporan ini
-├── ci/
-│   ├── flutter-ci.yml         # salinan workflow
+├── .github/
+│   └── README.md              # peta isi .github/ di root repo
+├── workflows/
+│   ├── flutter-ci.yml         # salinan workflow (tidak dieksekusi GitHub)
 │   └── README.md              # pemetaan ke .github/workflows/flutter-ci.yml
-└── docs/
-    ├── verifikasi.md          # keluaran mentah lokal + CI
-    └── data/
-        ├── run-1.json         # run hijau di main
-        ├── run-2.json         # run merah (test sengaja dirusak)
-        ├── run-3.json         # run hijau setelah dikembalikan
-        └── run-4.json         # run hijau penutup di main (tag v1.0.1)
+├── docs/
+│   ├── verifikasi.md          # keluaran mentah lokal + CI
+│   └── data/
+│       ├── run-1.json         # run hijau di main
+│       ├── run-2.json         # run merah (test sengaja dirusak)
+│       ├── run-3.json         # run hijau setelah dikembalikan
+│       └── run-4.json         # run hijau penutup di main (tag v1.0.1)
+└── screenshots/               # menyusul
 ```
+
+`screenshots/` belum diisi. Yang direncanakan: halaman ringkasan run #1, #2,
+dan #4, serta isi artefak `android-builds`.
+
 
 ---
 

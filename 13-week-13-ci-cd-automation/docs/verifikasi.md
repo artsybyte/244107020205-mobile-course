@@ -88,7 +88,7 @@ di CI. Ini alasan utama workflow minggu ini dibuat.
 ## 2. Workflow yang dipakai
 
 `.github/workflows/flutter-ci.yml` (salinan di
-[`../ci/flutter-ci.yml`](../ci/flutter-ci.yml)):
+[`../workflows/flutter-ci.yml`](../workflows/flutter-ci.yml)):
 
 | Bagian | Nilai |
 |:-------|:------|
