@@ -1,0 +1,20 @@
+﻿Bukti SEC-001 — SEBELUM (nilai token sudah dipotong di berkas ini)
+
+Perintah:
+  $ adb logcat -d -s flutter:V | Select-String "FCM Token"
+
+Keluaran asli (13 Des 2026, APK release 1.0.2 (3) yang terpasang di SM S908E):
+
+12-13 21:04:33.626  5741  5741 I flutter : FCM Token: fC3b0FkfS2Oa… (142 karakter)
+12-13 21:05:04.291  5862  5862 I flutter : FCM Token: fC3b0FkfS2Oa… (142 karakter)
+12-13 21:07:32.519  6018  6018 I flutter : FCM Token: fC3b0FkfS2Oa… (142 karakter)
+
+CATATAN REDAKSI
+Keluaran asli memuat token utuh 142 karakter (format
+<instance>:APA91b<...>), tiga kali, dari build RELEASE. Nilai lengkapnya
+sengaja TIDAK disalin ke repository ini — menyalinnya akan mengulangi
+kebocoran yang sedang dilaporkan. Yang dipertahankan: stempel waktu, PID,
+dan 12 karakter awal, cukup untuk membuktikan baris itu ada dan berasal
+dari build release.
+
+Token yang sama juga tampil di layar: screenshots/01-home-release-bocor-token.png

@@ -3,9 +3,11 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/redact.dart';
 import 'messaging/push_service.dart';
 import 'providers/fcm_provider.dart';
 import 'router.dart';
@@ -73,7 +75,11 @@ class _MyAppState extends ConsumerState<MyApp> {
 
       await pushService.initialize(
         onToken: (token) async {
-          debugPrint('FCM Token: $token');
+          // Token FCM adalah pengenal perangkat: cukup bentuk tersamarkan, dan
+          // hanya pada build debug. Release tidak menulis apa pun ke logcat.
+          if (kDebugMode) {
+            debugPrint('FCM token diterima: ${redactSecret(token)}');
+          }
           if (!mounted) return;
           ref.read(fcmTokenProvider.notifier).setToken(token);
 
@@ -85,7 +91,11 @@ class _MyAppState extends ConsumerState<MyApp> {
                   data: {'fcm_token': token, 'platform': 'android'},
                 );
           } catch (e) {
-            debugPrint('Gagal mengirim token ke backend: $e');
+            // Hanya jenis error. `DioException.toString()` memuat URL, header,
+            // dan payload permintaan yang bisa berisi token.
+            if (kDebugMode) {
+              debugPrint('Gagal mengirim token ke backend: ${e.runtimeType}');
+            }
           }
         },
         onNavigate: (route) {
@@ -95,8 +105,10 @@ class _MyAppState extends ConsumerState<MyApp> {
       );
     } catch (error) {
       // Firebase opsional untuk demo: kegagalan inisialisasi tidak boleh
-      // menjatuhkan aplikasi, cukup dicatat.
-      debugPrint('Push notification tidak aktif: $error');
+      // menjatuhkan aplikasi, cukup dicatat pada build debug.
+      if (kDebugMode) {
+        debugPrint('Push notification tidak aktif: ${error.runtimeType}');
+      }
     }
   }
 

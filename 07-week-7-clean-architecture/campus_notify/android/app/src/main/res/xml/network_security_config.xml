@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Konfigurasi jaringan build release.
+
+  - cleartextTrafficPermitted="false": HTTP tanpa TLS ditolak untuk semua domain,
+    bukan hanya untuk domain yang kebetulan dipakai hari ini.
+  - trust-anchors hanya "system": sertifikat yang di-install pengguna tidak
+    dipercaya, sehingga proxy MITM dengan CA buatan sendiri gagal.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

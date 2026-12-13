@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/format.dart';
+import '../core/redact.dart';
 import '../providers/auth_provider.dart';
 import '../providers/fcm_provider.dart';
 import '../routes.dart';
@@ -39,12 +41,15 @@ class HomePage extends ConsumerWidget {
       ),
       // `ListView.builder` hanya membangun baris yang terlihat, berbeda dari
       // `ListView(children: ...)` yang membangun semuanya sekaligus.
+      // Kartu token hanya ada pada build debug: token FCM tidak boleh tampil
+      // di layar build yang dibagikan ke pengguna.
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
-        itemCount: _announcements.length + 2,
+        itemCount: _announcements.length + (kDebugMode ? 2 : 1),
         itemBuilder: (context, index) {
-          if (index == 0) return const _FcmTokenCard();
-          if (index == 1) {
+          if (kDebugMode && index == 0) return const _FcmTokenCard();
+          final headerIndex = kDebugMode ? 1 : 0;
+          if (index == headerIndex) {
             return Padding(
               padding: const EdgeInsets.only(top: 16, bottom: 8),
               child: Text(
@@ -53,7 +58,7 @@ class HomePage extends ConsumerWidget {
               ),
             );
           }
-          final item = _announcements[index - 2];
+          final item = _announcements[index - headerIndex - 1];
           return _AnnouncementCard(
             key: ValueKey(item.id),
             id: item.id,
@@ -74,9 +79,7 @@ class _FcmTokenCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final token = ref.watch(fcmTokenProvider);
-    final truncatedToken = (token != null && token.length > 12)
-        ? '${token.substring(0, 12)}...'
-        : (token ?? 'Belum tersedia');
+    final truncatedToken = redactSecret(token);
 
     return Card(
       color: Colors.deepPurple.shade50,

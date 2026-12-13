@@ -1,0 +1,21 @@
+Bukti SEC-003 (allowBackup / cleartext / network security config)
+
+SEBELUM — source AndroidManifest.xml pada commit 9738069 (HEAD sebelum Minggu 15):
+  $ git show HEAD:07-week-7-clean-architecture/campus_notify/android/app/src/main/AndroidManifest.xml
+      <application
+          android:name="${applicationName}"
+      </application>
+
+  Tidak ada allowBackup, tidak ada usesCleartextTraffic, tidak ada
+  networkSecurityConfig. Artinya:
+  - allowBackup default Android = true  -> data aplikasi ikut adb backup
+  - cleartext default untuk targetSdk >= 28 = false, tapi tidak dinyatakan
+    eksplisit sehingga perubahan targetSdk bisa mengubah perilaku diam-diam
+  - tidak ada pembatasan CA: CA yang di-install pengguna dipercaya penuh
+
+  Verifikasi pada APK 1.0.2 (3) sebelum hardening:
+  $ aapt2 dump xmltree app-release.apk --file AndroidManifest.xml | Select-String
+    -Pattern 'allowBackup|usesCleartextTraffic|networkSecurityConfig'
+  (tidak ada keluaran — ketiga atribut memang tidak ada)
+
+SESUDAH — lihat manifest-after.txt dan network-security-config-after.txt.

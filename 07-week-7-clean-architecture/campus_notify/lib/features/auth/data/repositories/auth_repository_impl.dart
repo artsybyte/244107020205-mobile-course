@@ -28,10 +28,15 @@ class AuthRepositoryImpl implements AuthRepository {
 
       await Future.delayed(const Duration(milliseconds: 500));
 
+      // Token mock dibuat opak: tidak memuat email atau identitas lain, karena
+      // nilai ini tersimpan di perangkat dan bisa terbaca lewat backup/log.
+      // ponytail: mock saja — ganti dengan token JWT asli dari backend nanti.
+      final seed = trimmedEmail.hashCode.toRadixString(16);
+
       return (
         session: AuthSession(
-          access: 'mock-access-for-$trimmedEmail',
-          refresh: 'mock-refresh-for-$trimmedEmail',
+          access: 'mock-access-$seed',
+          refresh: 'mock-refresh-$seed',
         ),
         failure: null,
       );

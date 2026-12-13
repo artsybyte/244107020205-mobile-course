@@ -1,0 +1,8 @@
+﻿
+    A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="1.0.3" (Raw: "1.0.3")
+    A: platformBuildVersionName=16
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+        A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f100000
+
+

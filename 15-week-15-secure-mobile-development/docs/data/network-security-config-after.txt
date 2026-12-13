@@ -1,0 +1,13 @@
+﻿Perintah:
+  aapt2 dump xmltree app-release.apk --file res/8G.xml
+
+Keluaran (res/8G.xml = res/xml/network_security_config.xml setelah resource shrinking):
+E: network-security-config (line=10)
+    E: base-config (line=11)
+      A: cleartextTrafficPermitted=false
+        E: trust-anchors (line=12)
+            E: certificates (line=13)
+              A: src=""system"" (Raw: ""system"")
+
+Artinya: cleartext ditolak dan hanya CA sistem yang dipercaya (CA yang
+di-install pengguna tidak diterima).
