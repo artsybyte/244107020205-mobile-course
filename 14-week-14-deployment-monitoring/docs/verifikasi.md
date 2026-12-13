@@ -77,6 +77,25 @@ Log mentah: [`crashlytics-logcat.txt`](./data/crashlytics-logcat.txt).
 
 Lihat [`appdistribution-release.txt`](./data/appdistribution-release.txt).
 
+## 4b. Pipeline CI pada commit rilis
+
+Run [#8](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/49119651785)
+pada `main` @ `00cd9f9` (commit yang ditandai `v1.0.2`): **success**, 5 m 49 s.
+
+| Step | Hasil |
+|:--|:--|
+| `flutter pub get` | success |
+| `dart format` | success |
+| `flutter analyze` | success |
+| `flutter test` | success |
+| `flutter build apk` | success (4 m 4 s) |
+| `flutter build appbundle` | success |
+| `upload artefak Android` | success |
+
+Ini run pertama yang membangun dengan `firebase_crashlytics` +
+`firebase_analytics`, jadi menambah dua plugin Firebase tidak merusak pipeline.
+Data mentah: [`run-8.json`](./data/run-8.json).
+
 ## 5. Uji perangkat
 
 | Alur | Hasil | Bukti |

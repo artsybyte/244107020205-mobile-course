@@ -4,8 +4,9 @@
 |:--|:--|
 | Aplikasi | Campus Notify (`com.example.campus_notify`) |
 | Versi / build | `1.0.2+3` (versionName `1.0.2`, versionCode `3`) |
-| Commit | `8325221` — `docs(week13): catat run #5 dan #6 setelah reorganisasi` |
-| Tag | `v1.0.2` |
+| Commit | `00cd9f9` — `feat(week14): beta 1.0.2+3 dengan Crashlytics dan Analytics` |
+| Tag | `v1.0.2` → `00cd9f9` |
+| CI | run [#8](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/49119651785) — success, 5 m 49 s |
 | Tanggal rilis | 13 Desember 2026 |
 | Kanal | Firebase App Distribution (project `campus-notify-20`) |
 | Release ID | `48pcani0lvsn0` |

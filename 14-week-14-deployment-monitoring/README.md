@@ -29,6 +29,8 @@ dan Analytics aktif serta terverifikasi lewat logcat.
 | `flutter build appbundle --release` | 51,5 MB, 384 s |
 | `flutter build apk --release` | 51,6 MB, 45 s |
 
+CI pada commit yang sama: run [#8](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/49119651785) — hijau, 5 m 49 s, kedua artefak terbangun.
+
 Keluaran mentah: [`docs/verifikasi.md`](./docs/verifikasi.md).
 
 ---
@@ -39,8 +41,8 @@ Keluaran mentah: [`docs/verifikasi.md`](./docs/verifikasi.md).
 |:-----|:------|
 | Sebelum | `1.0.1+2` |
 | Sesudah | `1.0.2+3` |
-| Commit kandidat | `8325221` (`main`) |
-| Tag | `v1.0.2` |
+| Commit kandidat | `00cd9f9` (`main`) — CI run #8 hijau |
+| Tag | `v1.0.2` → `00cd9f9` |
 | Catatan rilis | "Beta 1.0.2+3 — Crashlytics + Analytics aktif, tanpa perubahan fitur." |
 
 Patch, bukan minor: tidak ada fitur baru, hanya penambahan telemetri. Build
@@ -252,7 +254,8 @@ Yang menahan perluasan ke tester di luar perangkat sendiri:
 │   └── data/
 │       ├── appdistribution-release.txt
 │       ├── crashlytics-logcat.txt
-│       └── logcat-21-07.txt
+│       ├── logcat-21-07.txt
+│       └── run-8.json
 └── screenshot/
     ├── 01-login.png
     └── 02-notes.png
