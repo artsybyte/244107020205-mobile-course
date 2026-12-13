@@ -26,3 +26,4 @@ Repository untuk praktikum mata kuliah Pemrograman Mobile.
 - [Laporan Minggu-11](./11-week-11-performance-optimization/README.md)
 - [Laporan Minggu-12](./12-week-12-testing-quality-assurance/README.md)
 - [Laporan Minggu-13](./13-week-13-ci-cd-automation/README.md)
+- [Laporan Minggu-14](./14-week-14-deployment-monitoring/README.md)

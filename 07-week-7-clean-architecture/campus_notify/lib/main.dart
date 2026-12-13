@@ -1,10 +1,18 @@
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'messaging/push_service.dart';
 import 'providers/fcm_provider.dart';
 import 'router.dart';
+
+/// Kirim satu error non-fatal saat start, hanya bila build dibuat dengan
+/// `--dart-define=SEND_TEST_CRASH=true`. Tidak ada tombol debug di UI rilis.
+const bool _sendTestCrash = bool.fromEnvironment('SEND_TEST_CRASH');
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,6 +42,31 @@ class _MyAppState extends ConsumerState<MyApp> {
   Future<void> _bootstrap() async {
     try {
       await Firebase.initializeApp();
+
+      // Error yang lolos dari framework dan dari async zone diteruskan ke
+      // Crashlytics. Dipasang setelah init supaya tidak menembak instance
+      // yang belum siap.
+      FlutterError.onError =
+          FirebaseCrashlytics.instance.recordFlutterFatalError;
+      PlatformDispatcher.instance.onError = (error, stack) {
+        FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+        return true;
+      };
+
+      // Event non-sensitif: hanya nama layar, tanpa isi catatan/pengguna.
+      await FirebaseAnalytics.instance.logEvent(
+        name: 'beta_build_opened',
+        parameters: {'screen_name': 'home'},
+      );
+
+      if (_sendTestCrash) {
+        FirebaseCrashlytics.instance.recordError(
+          StateError('uji non-fatal minggu 14'),
+          StackTrace.current,
+          reason: 'verifikasi dashboard Crashlytics',
+        );
+      }
+
       registerBackgroundHandler();
       final pushService = PushService();
       _pushService = pushService;

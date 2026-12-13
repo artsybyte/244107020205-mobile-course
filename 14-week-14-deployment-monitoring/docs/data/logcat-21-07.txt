@@ -1,0 +1,91 @@
+﻿
+12-13 21:07:30.328  2748  2929 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:30.338  2748  5984 V FA      : Activity resumed, time: 2936614
+12-13 21:07:30.344  2748  5984 V FA      : Connecting to remote service
+12-13 21:07:30.437  2748  5984 D FA      : Connected to remote service
+12-13 21:07:30.437  2748  5984 V FA      : Processing queued up service tasks: 1
+12-13 21:07:31.290  2748  2946 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.294  2748  5984 V FA      : Screen exposed for less than 1000 ms. Event not sent. time: 956
+12-13 21:07:31.295  2748  5984 V FA      : Activity paused, time: 2937578
+12-13 21:07:31.493  6018  6018 I FirebaseCrashlytics: Initializing Firebase Crashlytics 20.1.1 for com.example.campus_n
+otify
+12-13 21:07:31.508  6018  6018 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.513  6018  6018 D FirebaseCrashlytics: AnalyticsConnector now available.
+12-13 21:07:31.520  6018  6018 D FirebaseCrashlytics: Registered Firebase Analytics listener.
+12-13 21:07:31.523  6018  6018 D FirebaseCrashlytics: Could not find resources: 0 0 0
+12-13 21:07:31.523  6018  6018 D FirebaseCrashlytics: Mapping file ID is: f84aa730158749669a66cf163e955cd3
+12-13 21:07:31.525  6018  6018 D FirebaseCrashlytics: Checking for cached settings...
+12-13 21:07:31.531  6018  6018 D FirebaseCrashlytics: Loaded cached settings: {"settings_version":3,"cache_duration":16
+9028,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false
+,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report
+_upload_variant":2},"fabric":{"org_id":"6b1ea5b5117ca07ba58a04b2","bundle_id":"com.example.campus_notify"},"on_demand_u
+pload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"ses
+sions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":t
+rue,"expires_at":1797339642185}
+12-13 21:07:31.532  6018  6064 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.541  6018  6064 D FirebaseCrashlytics: Requesting settings from https://firebase-settings.crashlytics.co
+m/spi/v2/platforms/android/gmp/1:910636541724:android:369f77862f5e28f4fcfcd9/settings
+12-13 21:07:31.552  6018  6018 D FirebaseCrashlytics: Successfully configured exception handler.
+12-13 21:07:31.553  6018  6018 D FirebaseCrashlytics: Initializing Crashlytics blocked main for 60 ms
+12-13 21:07:31.566  6018  6070 D FirebaseCrashlytics: Opening a new session with ID 6B1EA6A3021300011782372FBD3C73A8
+12-13 21:07:31.589  6018  6070 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.609  6018  6069 D FirebaseCrashlytics: Registered Firebase Analytics event receiver for breadcrumbs
+12-13 21:07:31.609  6018  6069 D FirebaseCrashlytics: Read version control info from string resource
+12-13 21:07:31.609  6018  6069 I FirebaseCrashlytics: Saved version control info
+12-13 21:07:31.623  6018  6069 D FirebaseCrashlytics: No userId set for session 6B1EA60F02FD000116E6252E98E9ADF7
+12-13 21:07:31.630  6018  6069 D FirebaseCrashlytics: appQualitySessionId: c39310053a0545a9a141c0acbe975471
+12-13 21:07:31.631  6018  6059 V FA      : onActivityCreated
+12-13 21:07:31.642  6018  6070 D FirebaseCrashlytics: App Quality Sessions session changed: SessionDetails(sessionId=c3
+9310053a0545a9a141c0acbe975471)
+12-13 21:07:31.655  6018  6069 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.655  6018  6069 D FirebaseCrashlytics: Automatic data collection is enabled. Allowing upload.
+12-13 21:07:31.661  6018  6069 D FirebaseCrashlytics: Sending cached crash reports...
+12-13 21:07:31.664  6018  6069 D FirebaseCrashlytics: Sending report through Google DataTransport: 6B1EA60F02FD000116E6
+252E98E9ADF7
+12-13 21:07:31.702  6018  6079 V FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+12-13 21:07:31.704  6018  6079 V FA      : App measurement collection enabled
+12-13 21:07:31.706  6018  6079 V FA      : App measurement enabled for app package, google app id: com.example.campus_n
+otify, 1:910636541724:android:369f77862f5e28f4fcfcd9
+12-13 21:07:31.710  6018  6079 I FA      : App measurement initialized, version: 161000
+12-13 21:07:31.710  6018  6079 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-13 21:07:31.717  6018  6079 I FA      : Faster debug mode event logging enabled. To disable, run:
+12-13 21:07:31.717  6018  6079 I FA      :   adb shell setprop debug.firebase.analytics.app .none.
+12-13 21:07:31.723  6018  6079 D FA      : Debug-level message logging enabled
+12-13 21:07:31.732  6018  6079 D FA      : TCF client enabled.
+12-13 21:07:31.733  6018  6079 D FA      : Register tcfPrefChangeListener.
+12-13 21:07:31.733  6018  6079 V FA      : Default prefs file: com.example.campus_notify_preferences
+12-13 21:07:31.736  6018  6079 D FA      : Handle tcf update.
+12-13 21:07:31.743  6018  6079 V FA      : Tcf preferences read
+12-13 21:07:31.757  6018  6079 D FA      : Resetting session stitching token to not null
+12-13 21:07:31.780  6018  6079 V FA      : Connecting to remote service
+12-13 21:07:31.786  6018  6079 V FA      : Connection attempt already in progress
+12-13 21:07:31.791  6018  6079 V FA      : Connection attempt already in progress
+12-13 21:07:32.211  6018  6079 V FA      : Activity resumed, time: 2938496
+12-13 21:07:32.215  6018  6079 I FA      : Tag Manager is not found and thus will not be used
+12-13 21:07:32.216  6018  6069 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:32.217  6018  6069 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:32.224  6018  6065 D FirebaseCrashlytics: App Quality Sessions session changed: SessionDetails(sessionId=74
+45a2d4a34e418db0d91604d61608d1)
+12-13 21:07:32.236  6018  6079 V FA      : Connection attempt already in progress
+12-13 21:07:32.236  6018  6079 V FA      : Connection attempt already in progress
+12-13 21:07:32.287  6018  6063 D FirebaseCrashlytics: Loaded settings: {"settings_version":3,"cache_duration":162919,"f
+eatures":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"colle
+ct_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload
+_variant":2},"fabric":{"org_id":"6b1ea5b5117ca07ba58a04b2","bundle_id":"com.example.campus_notify"},"on_demand_upload_r
+ate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_e
+nabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true,"ex
+pires_at":1797333771285}
+12-13 21:07:32.472  6018  6079 D FA      : Connected to remote service
+12-13 21:07:32.472  6018  6079 V FA      : Processing queued up service tasks: 5
+12-13 21:07:32.504  6018  6079 V FA      : Logging telemetry for logEvent from database
+12-13 21:07:32.585  6018  6079 V FA      : Logging telemetry for logEvent from database
+12-13 21:07:33.340  2748  5984 D FA      : Application going to the background
+12-13 21:07:33.341  2748  5984 I FA      : Application backgrounded at: timestamp_millis: 1797170851295
+12-13 21:07:33.350  6018  6069 D FirebaseCrashlytics: Crashlytics report successfully enqueued to DataTransport: 6B1EA6
+0F02FD000116E6252E98E9ADF7
+12-13 21:07:33.350  6018  6069 D FirebaseCrashlytics: Deleted report file: /data/user/0/com.example.campus_notify/files
+/.crashlytics.v3/com.example.campus_notify/reports/6B1EA60F02FD000116E6252E98E9ADF7
+12-13 21:07:36.336  2748  5984 V FA      : Inactivity, disconnecting from the service
+12-13 21:07:37.590  6018  6079 V FA      : Inactivity, disconnecting from the service
+
+

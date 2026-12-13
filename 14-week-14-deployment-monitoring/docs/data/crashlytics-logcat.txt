@@ -1,0 +1,41 @@
+﻿
+12-13 21:04:32.840  2748  2929 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.009  2748  2913 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.064  5741  5741 I FirebaseCrashlytics: Initializing Firebase Crashlytics 20.1.1 for com.example.campus_n
+otify
+12-13 21:04:33.082  5741  5741 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.110  5741  5741 D FirebaseCrashlytics: Initializing Crashlytics blocked main for 47 ms
+12-13 21:04:33.110  5741  5771 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.133  5741  5769 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.140  5741  5774 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.141  5741  5774 D FirebaseCrashlytics: Automatic data collection is enabled. Allowing upload.
+12-13 21:04:33.314  5741  5769 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.315  5741  5771 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:04:33.524  5741  5772 D FirebaseCrashlytics: disk worker: log non-fatal event to persistence
+12-13 21:05:03.520  2748  2913 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.667  2748  2929 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.747  5862  5862 I FirebaseCrashlytics: Initializing Firebase Crashlytics 20.1.1 for com.example.campus_n
+otify
+12-13 21:05:03.749  5862  5862 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.776  5862  5862 D FirebaseCrashlytics: Initializing Crashlytics blocked main for 30 ms
+12-13 21:05:03.781  5862  5888 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.813  5862  5894 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.813  5862  5894 D FirebaseCrashlytics: Automatic data collection is enabled. Allowing upload.
+12-13 21:05:03.853  5862  5888 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.962  5862  5887 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:03.963  5862  5887 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:05:04.209  5862  5887 D FirebaseCrashlytics: disk worker: log non-fatal event to persistence
+12-13 21:07:30.328  2748  2929 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.290  2748  2946 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.493  6018  6018 I FirebaseCrashlytics: Initializing Firebase Crashlytics 20.1.1 for com.example.campus_n
+otify
+12-13 21:07:31.508  6018  6018 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.532  6018  6064 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.553  6018  6018 D FirebaseCrashlytics: Initializing Crashlytics blocked main for 60 ms
+12-13 21:07:31.589  6018  6070 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.655  6018  6069 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:31.655  6018  6069 D FirebaseCrashlytics: Automatic data collection is enabled. Allowing upload.
+12-13 21:07:32.216  6018  6069 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+12-13 21:07:32.217  6018  6069 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+
+

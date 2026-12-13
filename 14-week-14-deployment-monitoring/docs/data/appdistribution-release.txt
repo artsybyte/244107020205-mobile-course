@@ -1,0 +1,31 @@
+Perintah:
+  firebase appdistribution:distribute build\app\outputs\flutter-apk\app-release.apk \
+    --app 1:910636541724:android:369f77862f5e28f4fcfcd9 \
+    --release-notes "Beta 1.0.2+3 - Crashlytics + Analytics aktif, tanpa perubahan fitur." \
+    --testers martaprama@gmail.com
+
+Keluaran (13 Des 2026):
+  i  uploading binary...
+  +  uploaded new release 1.0.2 (3) successfully!
+  +  View this release in the Firebase console:
+     https://console.firebase.google.com/project/campus-notify-20/appdistribution/app/android:com.example.campus_notify/releases/48pcani0lvsn0
+  +  Share this release with testers who have access:
+     https://appdistribution.firebase.google.com/testerapps/1:910636541724:android:369f77862f5e28f4fcfcd9/releases/48pcani0lvsn0
+  +  Download the release binary (link expires in 1 hour):
+     .../releases/48pcani0lvsn0/binaries/ab5f864affc1351e55d039734fa4994bbc88b123619033311249f24528a1b487/app.apk
+  i  updating release notes...
+  +  added release notes successfully
+  i  distributing to testers/groups...
+  +  distributed to testers/groups successfully
+
+Hash SHA-256 APK lokal: AB5F864AFFC1351E55D039734FA4994BBC88B123619033311249f24528A1B487
+Hash di URL unduhan Firebase: ab5f864affc1351e55d039734fa4994bbc88b123619033311249f24528a1b487
+=> binary yang terunggah identik dengan yang diuji di perangkat.
+
+Percobaan pertama dengan AAB GAGAL:
+  Error: Failed to upload release. There's been an error uploading your app bundle.
+  Your Firebase project needs to be connected to your Google Play developer account.
+
+Daftar tester:
+  firebase appdistribution:testers:list --project campus-notify-20
+  martaprama@gmail.com | last activity Sun Dec 13 2026 21:07:21 GMT+0700
