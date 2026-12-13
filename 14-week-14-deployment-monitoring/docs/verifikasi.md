@@ -100,10 +100,10 @@ Data mentah: [`run-8.json`](./data/run-8.json).
 
 | Alur | Hasil | Bukti |
 |:--|:--|:--|
-| Login + sesi tersimpan | lolos | [`01-login.png`](../screenshot/01-login.png) |
+| Login + sesi tersimpan | lolos | [`01-login.png`](../screenshots/01-login.png) |
 | Beranda & pengumuman | lolos | sama |
 | Token FCM diterima | lolos | token tampil, `fC3b0FkfS2Oa0…` |
-| Halaman Catatan (kosong) | lolos | [`02-notes.png`](../screenshot/02-notes.png) |
+| Halaman Catatan (kosong) | lolos | [`02-notes.png`](../screenshots/02-notes.png) |
 | Kirim token ke backend | **gagal** | `Failed host lookup: 'example-campus-api.test'` |
 
 Kegagalan terakhir bukan bug rilis: `ApiClient` masih memakai host contoh

@@ -185,8 +185,8 @@ tidak pernah ada. Sudah begitu sejak Minggu 4. Aplikasi menanganinya dengan
 benar — error ditangkap, UI tetap jalan. Karena tidak ada backend nyata, alur
 login dan daftar catatan hanya bisa diuji sampai batas itu.
 
-Bukti: [`screenshot/01-login.png`](./screenshot/01-login.png),
-[`screenshot/02-notes.png`](./screenshot/02-notes.png).
+Bukti: [`screenshots/01-login.png`](./screenshots/01-login.png),
+[`screenshots/02-notes.png`](./screenshots/02-notes.png).
 
 ---
 
@@ -256,7 +256,7 @@ Yang menahan perluasan ke tester di luar perangkat sendiri:
 │       ├── crashlytics-logcat.txt
 │       ├── logcat-21-07.txt
 │       └── run-8.json
-└── screenshot/
+└── screenshots/
     ├── 01-login.png
     └── 02-notes.png
 ```

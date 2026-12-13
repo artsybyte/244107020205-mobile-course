@@ -70,7 +70,7 @@ unggah APK. Keduanya dibangun dari commit yang sama.
 | 4 | Buka halaman Catatan | Keadaan kosong tampil | "Belum ada catatan." | lolos |
 | 5 | Kirim token ke backend | POST `/devices` sukses | `Failed host lookup: 'example-campus-api.test'` | **gagal** |
 
-Bukti: `screenshot/01-login.png`, `screenshot/02-notes.png`.
+Bukti: `screenshots/01-login.png`, `screenshots/02-notes.png`.
 
 ## Temuan
 
@@ -141,7 +141,7 @@ Penahan perluasan: signing debug (T-2), cakupan perangkat hanya satu
 2. Ganti `baseUrl` dengan backend nyata atau mock, lalu uji ulang alur jaringan
    (T-1).
 3. Buka dashboard Crashlytics, konfirmasi issue `1.0.2 (3)`, simpan tangkapan
-   layar ke `screenshot/` (T-4).
+   layar ke `screenshots/` (T-4).
 4. Uji pada minimal satu perangkat lain (Android 12+).
 5. Pantau migrasi plugin Firebase ke Built-in Kotlin sebelum naik Flutter (T-3).
 6. Naikkan ke `1.0.3+4` setelah T-1 dan T-2 selesai.
