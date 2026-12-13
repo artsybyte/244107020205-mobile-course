@@ -1,5 +1,28 @@
-﻿
-12-13 21:51:12.176  7179  7179 I flutter : FCM token diterima: e9DMXijmSlCOÔÇª (142 karakter)
-12-13 21:51:12.525  7179  7179 I flutter : Gagal mengirim token ke backend: DioException
+﻿Bukti SEC-001 / SEC-006 — SESUDAH
 
+## Build release 1.0.3 (4)
 
+  $ adb uninstall com.example.campus_notify
+  Success
+  $ adb install -r build/app/outputs/flutter-apk/app-release.apk
+  Success
+  $ adb logcat -c
+  $ adb shell am start -n com.example.campus_notify/.MainActivity
+  $ adb logcat -d -s flutter:V | Select-String -Pattern "token|Token|DioException" | Measure-Object -Line
+  Lines: 0
+
+Nol baris. Tidak ada token, tidak ada pesan error jaringan, tidak ada
+DioException pada build release. Sebelum hardening, perintah yang sama
+menghasilkan 3 baris berisi token 142 karakter utuh
+(lihat before-logcat-token.txt).
+
+## Build debug (kartu token masih diperlukan untuk pengembangan)
+
+  $ adb logcat -d -s flutter:V | Select-String "FCM token diterima|Gagal mengirim"
+  12-13 21:51:12.176  7179  7179 I flutter : FCM token diterima: e9DMXijmSlCO… (142 karakter)
+  12-13 21:51:12.525  7179  7179 I flutter : Gagal mengirim token ke backend: DioException
+
+Dua perubahan terlihat:
+1. Nilai disamarkan (12 karakter + panjang), bukan 142 karakter utuh.
+2. Error dicetak sebagai `DioException` saja — tanpa URL, tanpa header
+   Authorization, tanpa payload fcm_token.

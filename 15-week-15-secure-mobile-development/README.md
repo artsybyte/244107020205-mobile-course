@@ -29,6 +29,10 @@ justifikasi tertulis, dua tidak dapat diuji dan **tidak** diklaim beres.
 | `flutter test` | **57 test lulus** (sebelumnya 50) |
 | `flutter build apk --release --obfuscate` | 48,6 MB (sebelumnya 51,6 MB) |
 
+CI pada commit hardening: run [#11](https://github.com/artsybyte/244107020205-mobile-course/actions/runs/49124488405)
+— hijau, 6 m 53 s, artefak `android-builds` kini memuat `build/symbols/*`.
+Data mentah: [`run-11.json`](./docs/data/run-11.json).
+
 ---
 
 ## 2. Temuan paling serius
@@ -196,6 +200,7 @@ Jujur soal apa yang **tidak** bisa dibuktikan:
 │       ├── manifest-after.txt
 │       ├── network-security-config-after.txt
 │       ├── obfuscation-before-after.txt
+│       ├── run-11.json
 │       └── secret-scan.txt
 └── screenshots/
     ├── 01-home-release-bocor-token.png
